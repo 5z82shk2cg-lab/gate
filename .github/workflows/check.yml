@@ -35,7 +35,7 @@ jobs:
         run: python vpngate.py
         env:
           # ✅ 已修正环境变量名称，匹配 vpngate.py 中的 os.environ["WORKER_CHECK_URL"]
-          WORKER_CHECK_URL: ${{ secrets.CHECK_WORKER_URL }}
+          WORKER_CHECK_URL: "https://sstp-check.onalastday.workers.dev/check?sstp=vpn:vpn@"
           CHECK_CONCURRENCY: "32"
           CHECK_TIMEOUT: "90"
 
