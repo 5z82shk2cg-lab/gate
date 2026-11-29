@@ -3,7 +3,7 @@ name: VPN Gate Node Check
 on:
   # 定时检测: 默认每24小时一次。改成每 60 分钟: cron: "0 * * * *"
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -38,6 +38,13 @@ jobs:
           WORKER_CHECK_URL: "https://sstp-check.onalastday.workers.dev/check?sstp=vpn:vpn@"
           CHECK_CONCURRENCY: "32"
           CHECK_TIMEOUT: "90"
+          UUID: "2af3d09b-ae76-4540-8747-d9f3e8eaefed"
+          DOMAIN: "xujiansong.us.ci"
+          EDGE_HOSTS: "104.16.32.1:443,104.17.181.123:443,104.18.12.44:443,172.67.180.90:443"
+          CHAIN_URL: "https://5z82shk2cg-lab.github.io/gate/chains.txt"
+          HOSTS_URL: "https://5z82shk2cg-lab.github.io/gate/hosts.txt"
+          NODES_URL: "https://5z82shk2cg-lab.github.io/gate/nodes.txt"
+          SUB_URL: "https://5z82shk2cg-lab.github.io/gate/sub.txt"
 
       - name: Ensure GitHub Pages is enabled (one-time auto setup)
         run: |
@@ -71,4 +78,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: Show site URL
-        run: 'echo "site: https://jerylihub.github.io/gate/ (deploy outcome: ${{ steps.deployment.outcome }})"'
+        run: 'echo "site: https://5z82shk2cg-lab.github.io/gate/ (deploy outcome: ${{ steps.deployment.outcome }})"'
